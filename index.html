@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视监 - Dota2玩家查询</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>视监</h1>
+            <p class="subtitle">Dota2玩家数据查询</p>
+        </header>
+
+        <div class="watch-btn-section">
+            <button onclick="loadPlayerData('153026320')" class="watch-btn">
+                <img src="https://avatars.steamstatic.com/a75ee13a5f66c1a56e0c2df2312ffec826acfd87.jpg" alt="头像" class="btn-avatar">
+                <span class="btn-text">视监ss</span>
+            </button>
+            <button onclick="loadPlayerData('180834833')" class="watch-btn">
+                <img src="https://avatars.steamstatic.com/de7aed4299406a52b01b0fc087ec5eb1d380b7e7.jpg" alt="头像" class="btn-avatar">
+                <span class="btn-text">视监成神</span>
+            </button>
+        </div>
+
+        <div id="result" class="result-section" style="display: none;">
+            <div class="player-card">
+                <div class="winrate-stats">
+                    <div class="winrate-card">
+                        <div class="winrate-label">本周胜率</div>
+                        <div class="winrate-value" id="weeklyWinRate">-</div>
+                        <div class="winrate-detail" id="weeklyDetail">-</div>
+                    </div>
+                    <div class="winrate-card">
+                        <div class="winrate-label">本月胜率</div>
+                        <div class="winrate-value" id="monthlyWinRate">-</div>
+                        <div class="winrate-detail" id="monthlyDetail">-</div>
+                    </div>
+                </div>
+
+                <div class="player-header">
+                    <img id="avatar" src="" alt="头像" class="avatar">
+                    <div class="player-info">
+                        <h2 id="playerName">-</h2>
+                        <p id="playerIdDisplay" class="player-id">ID: -</p>
+                        <div id="rankBadge" class="rank-badge"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📊 最近战绩 (点击查看详情)</h3>
+                    <button id="parseBtn" onclick="requestParseMatches()" class="parse-btn">
+                        <span class="parse-btn-text">解析最近10场比赛</span>
+                        <span class="parse-btn-loading" style="display: none;">解析请求中...</span>
+                    </button>
+                    <div id="parseStatus" class="parse-status" style="display: none;"></div>
+                    <div id="recentMatches" class="recent-matches"></div>
+                </div>
+
+                <div class="section">
+                    <h3>🏆 常用英雄 (前10)</h3>
+                    <div id="topHeroes" class="top-heroes"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="error" class="error-section" style="display: none;">
+            <div class="error-card">
+                <span class="error-icon">⚠️</span>
+                <p id="errorMessage">查询失败，请检查ID是否正确</p>
+            </div>
+        </div>
+
+        <div id="loading" class="loading-section" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>正在查询玩家数据...</p>
+        </div>
+
+        <footer>
+            <p>数据来源：<a href="https://www.opendota.com" target="_blank">OpenDota</a></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

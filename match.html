@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比赛详情 - 视监</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-btn">← 返回</a>
+            <h1>比赛详情</h1>
+        </header>
+
+        <div id="loading" class="loading-section">
+            <div class="loading-spinner"></div>
+            <p>正在加载比赛数据...</p>
+        </div>
+
+        <div id="matchContent" class="match-content" style="display: none;">
+            <!-- 对位对比 -->
+            <div class="lane-comparison" id="laneComparison"></div>
+
+            <!-- 玩家信息卡片 -->
+            <div class="player-card">
+                <div class="detail-hero" id="heroInfo"></div>
+                
+                <div class="detail-stats" id="matchStats"></div>
+            </div>
+
+            <!-- 所有玩家 -->
+            <div class="player-card">
+                <h3 class="section-title">所有玩家</h3>
+                <div id="allPlayers" class="all-players"></div>
+            </div>
+        </div>
+
+        <div id="error" class="error-section" style="display: none;">
+            <div class="error-card">
+                <span class="error-icon">⚠️</span>
+                <p id="errorMessage">加载失败</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>数据来源：<a href="https://www.opendota.com" target="_blank">OpenDota</a></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/match.js"></script>
+</body>
+</html>
